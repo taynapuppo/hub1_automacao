@@ -1,0 +1,5 @@
+# .gitignore
+/chatbot_aguia
+__pycache__/
+*.env
+/Documentos

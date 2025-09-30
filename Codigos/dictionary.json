@@ -1,0 +1,879 @@
+{
+  "search_fields": {
+    "HL2": {
+      "primary_search": ["HL2_GRPEST", "HL2_PRDUTO", "HL2_TRANSP", "HL2_CFOP", "HL2_SERNF", "HL2_NUMNF", 	
+      "HL2_REGIAO", "HL2_MOEDA",  "HL2_UNDNEG", "HL2_DATA", "HL2_VFATOT", "HL2_VCMFAT", "HL2_VLCSFT", "HL2_VICMSF", "HL2_VIPIFT", "HL2_VRECFI", "HL2_VFRTNF", "HL2_VDESPE",	
+      "HL2_VFATME", "HL2_VFATLQ", "HL2_VPISFT", "HL2_VCOFIN", "HL2_QFATIT", "HL2_QFATFM", "HL2_QFATFC", "HL2_VISSFT", "HL2_PEDIDO", "HL2_TABPCO", "HL2_CANALV", "HL2_ROTA", "HL2_REGCOM", "HL2_MICREG",
+      "HL2_REFER", "HL2_NMITNF", "HL2_VICMSS"	, "HL2_VLDESF", "HL2_VLIRFF", "HL2_VINSSF", "HL2_FGERDP", "HL2_DTSANF", "HL2_QPRZDP", "HL2_TPFRET", "HL2_TPNOTA", "HL2_QTPESL", "HL2_QTPESB", "HL2_TRARED",
+      "HL2_FBXEST", "HL2_TPCPIT", "HL2_UNITEM"],
+      "secondary_search": ["HL2_ESTABL", "HL2_ITEM", "HL2_FAMCOM", "HL2_FAMMAT", "HL2_REPRES", "HL2_NATOPR", "HL2_GRPCLI", "HL2_CLIENT", "HL2_CONDPG"]
+    },
+    "devolucao_vendas": {
+      "primary_search": ["HL6_CFOP", "HL6_TRANSP", "HL6_GRPEST", "HL6_PRDUTO", "HL6_SERDEV", 
+      "HL6_NUMDEV", "HL6_SERNF", "HL6_NUMNF", "HL6_REGIAO", "HL6_MOEDA", "HL6_UNDNEG", "HL6_DATA", "HL6_QDEVFC", "HL6_QDEVIT", "HL6_VDEVTO",
+      "HL6_QDEVFM", "HL6_VICMSD", "HL6_VIPIDV", "HL6_VDEVLQ", "HL6_VDEVME", "HL6_VPISDV", "HL6_VCOFID", "HL6_VCSTDV", "HL6_ROTA", "HL6_CANALV", "HL6_REGCOM", "HL6_MICREG",
+      "HL6_SEQDEV", "HL6_SEQNF", "HL6_REFER", "HL6_VICMSS", "HL6_VDESDV", "HL6_VINSSD", "HL6_UNITEM"],
+      "secondary_search": ["HL6_ESTABL", "HL6_NATOPR", "HL6_CONDPG", "HL6_ITEM", "HL6_FAMCOM", "HL6_FAMMAT", "HL6_REPRES", "HL6_GRPCLI", "HL6_CLIENT"]
+    },
+    "cliente": {
+      "primary_search": ["HJ7_NOME"],
+      "secondary_search": ["HJ7_CLIENT", "HJ7_RAMO", "HJ7_MATRIZ"]
+    },
+    "representante": {
+      "primary_search": ["HJC_NOME_NUM"],
+      "secondary_search": ["HJC_REPRES"]
+    },
+    "item": {
+      "primary_search": ["HJ8_DESC"],
+      "secondary_search": ["HJ8_UNITEM", "HJ8_ITEM"]
+    },
+    "familia_comercial": {
+      "primary_search": ["HG1_DESC"],
+      "secondary_search": ["HG1_FAMCOM", "HG1_UNFACO"]
+    },
+    "familia_material": {
+      "primary_search": ["HG2_DESC"],
+      "secondary_search": ["HG2_FAMMAT", "HG2_UNFAMA"]
+    },
+    "estabelecimento": {
+      "primary_search": ["HKK_NOME", "HKK_CDEMPR"],
+      "secondary_search": ["HKK_ESTABL"]
+    },
+    "grupo_cliente": {
+      "primary_search": ["HJ0_DESC"],
+      "secondary_search": ["HJ0_GRPCLI"]
+    },
+    "natureza_operacao": {
+      "primary_search": ["HJ9_DESC"],
+      "secondary_search": ["HJ9_NATOPR"]
+    },
+    "condicao_pagamento": {
+      "primary_search": ["HJA_DESC"],
+      "secondary_search": ["HJA_CONDPG"]
+    }
+  },
+  "HL2": {
+    "description": "The 'faturamento' table records the company's revenue data. It establishes relationships with other key entities through the following foreign keys:",
+    "primary_key": "HL2_RECNO",
+    "foreign_keys_cardinality": {
+      "HL2_CLIENT": {
+        "references": "cliente.HJ7_CLIENT",
+        "cardinality": "many-to-one"
+      },
+      "HL2_REPRES": {
+        "references": "representante.HJC_REPRES",
+        "cardinality": "many-to-one"
+      },
+      "HL2_ITEM": {
+        "references": "item.HJ8_ITEM",
+        "cardinality": "many-to-one"
+      },
+      "HL2_CONDPG": {
+        "references": "condicao_pagamento.HJA_CONDPG",
+        "cardinality": "many-to-one"
+      },
+      "HL2_ESTABL": {
+        "references": "estabelecimento.HKK_ESTABL",
+        "cardinality": "many-to-one"
+      },
+      "HL2_FAMCOM": {
+        "references": "familia_comercial.HG1_FAMCOM",
+        "cardinality": "many-to-one"
+      },
+      "HL2_FAMMAT": {
+        "references": "familia_material.HG2_FAMMAT",
+        "cardinality": "many-to-one"
+      },
+      "HL2_NATOPR": {
+        "references": "natureza_operacao.HJ9_NATOPR",
+        "cardinality": "many-to-one"
+      },
+      "HL2_GRPCLI": {
+        "references": "grupo_cliente.HJ0_GRPCLI",
+        "cardinality": "many-to-one"
+      }
+    },
+    "description_continued": "This table provides a comprehensive view of financial transactions, tracking gross and net revenue, commissions, discounts, logistics costs, and various taxes (COFINS, PIS, IPI, ICMS, ISS)",
+    "foreign_keys": {
+      "HL2_CLIENT": "cliente.HJ7_CLIENT",
+      "HL2_REPRES": "representante.HJC_REPRES",
+      "HL2_ITEM": "item.HJ8_ITEM",
+      "HL2_CONDPG": "condicao_pagamento.HJA_CONDPG",
+      "HL2_ESTABL": "estabelecimento.HKK_ESTABL",
+      "HL2_FAMCOM": "familia_comercial.HG1_FAMCOM",
+      "HL2_FAMMAT": "familia_material.HG2_FAMMAT",
+      "HL2_NATOPR": "natureza_operacao.HJ9_NATOPR",
+      "HL2_GRPCLI": "grupo_cliente.HJ0_GRPCLI"
+    },
+    "columns": {
+      "HL2_RECNO": {
+        "description": "Unique record identifier (primary key).",
+        "type": "INTEGER"
+      },
+      "HL2_ISTCIA": {
+        "description": "Instance number.",
+        "type": "INTEGER"
+      },
+      "HL2_EMPRES": {
+        "description": "Company identifier code.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_ESTABL": {
+        "description": "Establishment code (foreign key to 'estabelecimento' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_ITEM": {
+        "description": "Item code (foreign key to 'item' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_FAMCOM": {
+        "description": "Commercial family code (foreign key to 'familia_comercial' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_FAMMAT": {
+        "description": "Material family code (foreign key to 'familia_material' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_GRPEST": {
+        "description": "Stock group code or classification.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_PRDUTO": {
+        "description": "Commercial product code or description.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_REPRES": {
+        "description": "Representative code (foreign key to 'representante' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_TRANSP": {
+        "description": "Carrier or transportation company code.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_NATOPR": {
+        "description": "Nature of operation code (foreign key to 'natureza_operacao' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_CFOP": {
+        "description": "Fiscal Operation Code indicating the type of fiscal transaction, e.g., '01|D|6101' where'6101' is de CFOP number. Used for classifying invoices by operation type.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_SERNF": {
+        "description": "Invoice series number.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_NUMNF": {
+        "description": "Invoice number.",
+        "type": "INTEGER"
+      },
+      "HL2_GRPCLI": {
+        "description": "Client group code (foreign key to 'grupo_cliente' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_CLIENT": {
+        "description": "Client identifier code (foreign key to 'cliente' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_REGIAO": {
+        "description": "Client geographic region in hierarchical format: 'D|COUNTRY|STATE|CITY'. For example, 'D|BRASIL|MS|RIBAS DO RIO PARDO'. Used to identify and filter sales or revenue by geographic areas. To find the revenue for a specific region such as 'Sudeste' the system should filter records where the 'STATE' corresponds to the states that compose the Sudeste region (e.g., SP, RJ, MG, ES). Records must follow this exact pattern; otherwise they should be ignored. Rules: (1) If COUNTRY = 'BRASIL', use Brazilian official regions: Norte = [AC, AP, AM, PA, RO, RR, TO]; Nordeste = [AL, BA, CE, MA, PB, PE, PI, RN, SE]; Centro-Oeste = [DF, GO, MT, MS]; Sudeste = [ES, MG, RJ, SP]; Sul = [PR, RS, SC]. (2) If COUNTRY ≠ 'BRASIL', classify as EXPORT and group results by COUNTRY (e.g., 'ARGENTINA', 'CHINA', 'CHILE', 'PARAGUAI', 'URUGUAY'). (3) If the user asks for 'exportação', return aggregated results for all COUNTRIES ≠ 'BRASIL'.",
+        "type": "VARCHAR(500)"
+    },
+      "HL2_MOEDA": {
+        "description": "Currency code used in the invoice.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_CONDPG": {
+        "description": "Payment condition code (foreign key to 'condicao_pagamento' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_UNDNEG": {
+        "description": "Business unit or division code.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_DATA": {
+        "description": "Invoice issue date and time.",
+        "type": "DATETIME"
+      },
+      "HL2_VFATOT": {
+        "description": "Total gross revenue value of the invoice.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VCMFAT": {
+        "description": "Revenue commission value.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VLCSFT": {
+        "description": "Revenue cost value.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VICMSF": {
+        "description": "ICMS tax value on the revenue.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VIPIFT": {
+        "description": "IPI tax value on the revenue.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VRECFI": {
+        "description": "Financial revenue value.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VFRTNF": {
+        "description": "Transportation costs associated with the invoice freight.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VDESPE": {
+        "description": "Other expenses value related to the invoice.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VFATME": {
+        "description": "Merchandise revenue value.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VFATLQ": {
+        "description": "Net revenue value (gross revenue minus deductions).",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VPISFT": {
+        "description": "PIS tax value on the revenue.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VCOFIN": {
+        "description": "COFINS tax value on the revenue.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_QFATIT": {
+        "description": "Quantity of the invoiced item.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_QFATFM": {
+        "description": "Quantity invoiced in FM unit.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_QFATFC": {
+        "description": "Quantity invoiced in FC unit.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VISSFT": {
+        "description": "ISS tax value on the revenue.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_PEDIDO": {
+        "description": "Customer order number.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_TABPCO": {
+        "description": "Price table code used.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_CANALV": {
+        "description": "Sales channel identifier.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_ROTA": {
+        "description": "Route code for delivery or sales.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_REGCOM": {
+        "description": "Commercial region code.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_MICREG": {
+        "description": "Microregion code.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_REFER": {
+        "description": "Reference code or additional info.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_NMITNF": {
+        "description": "Sequence number of invoice item.",
+        "type": "INTEGER"
+      },
+      "HL2_VICMSS": {
+        "description": "ICMS substitution tax revenue value.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VLDESF": {
+        "description": "Discount value on revenue.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VLIRFF": {
+        "description": "IRF tax revenue value.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VINSSF": {
+        "description": "INSS tax revenue value.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_FGERDP": {
+        "description": "Flag indicating if the item generates an invoice (T/F).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_DTSANF": {
+        "description": "Invoice output date and time.",
+        "type": "DATETIME"
+      },
+      "HL2_QPRZDP": {
+        "description": "Invoice term quantity.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_TPFRET": {
+        "description": "Freight type code.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_TPNOTA": {
+        "description": "Invoice type code.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_QTPESL": {
+        "description": "Invoice net weight.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_QTPESB": {
+        "description": "Invoice gross weight.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_TRARED": {
+        "description": "Carrier or freight company code.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_FBXEST": {
+        "description": "Flag indicating if item reduces stock (T/F).",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_TPCPIT": {
+        "description": "Invoice item type code.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_UNITEM": {
+        "description": "Unit of measure code for the item.",
+        "type": "VARCHAR(50)"
+      },
+      "HL2_VIPINC": {
+        "description": "Value of incident taxes.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL2_VIPNIN": {
+        "description": "Value of non-incident taxes.",
+        "type": "NUMERIC(20,3)"
+      }
+    }
+  },
+  "HL6": {
+    "description": "The 'devolucao_vendas' table records product returns, linking to clients, representatives, items, payment conditions, and business units.",
+    "primary_key": "HL6_RECNO",
+    "foreign_keys_cardinality": {
+      "HL6_CLIENT": {
+        "references": "cliente.HJ7_CLIENT",
+        "cardinality": "many-to-one"
+      },
+      "HL6_REPRES": {
+        "references": "representante.HJC_REPRES",
+        "cardinality": "many-to-one"
+      },
+      "HL6_ITEM": {
+        "references": "item.HJ8_ITEM",
+        "cardinality": "many-to-one"
+      },
+      "HL6_CONDPG": {
+        "references": "condicao_pagamento.HJA_CONDPG",
+        "cardinality": "many-to-one"
+      },
+      "HL6_ESTABL": {
+        "references": "estabelecimento.HKK_ESTABL",
+        "cardinality": "many-to-one"
+      },
+      "HL6_FAMCOM": {
+        "references": "familia_comercial.HG1_FAMCOM",
+        "cardinality": "many-to-one"
+      },
+      "HL6_FAMMAT": {
+        "references": "familia_material.HG2_FAMMAT",
+        "cardinality": "many-to-one"
+      },
+      "HL6_NATOPR": {
+        "references": "natureza_operacao.HJ9_NATOPR",
+        "cardinality": "many-to-one"
+      },
+      "HL6_GRPCLI": {
+        "references": "grupo_cliente.HJ0_GRPCLI",
+        "cardinality": "many-to-one"
+      }
+    },
+    "description_continued": "It tracks returned quantities, total and net return values, discounts, return costs, and taxes (ICMS, IPI, PIS, COFINS, INSS). It also includes logistics details, invoice references, and financial adjustments for accurate return management.",
+    "foreign_keys": {
+      "HL6_CLIENT": "cliente.HJ7_CLIENT",
+      "HL6_REPRES": "representante.HJC_REPRES",
+      "HL6_ITEM": "item.HJ8_ITEM",
+      "HL6_CONDPG": "condicao_pagamento.HJA_CONDPG",
+      "HL6_ESTABL": "estabelecimento.HKK_ESTABL",
+      "HL6_FAMCOM": "familia_comercial.HG1_FAMCOM",
+      "HL6_FAMMAT": "familia_material.HG2_FAMMAT",
+      "HL6_NATOPR": "natureza_operacao.HJ9_NATOPR",
+      "HL6_GRPCLI": "grupo_cliente.HJ0_GRPCLI"
+    },
+    "columns": {
+      "HL6_RECNO": {
+        "description": "Unique identifier of the record (primary key).",
+        "type": "INTEGER"
+      },
+      "HL6_ISTCIA": {
+        "description": "Company instance or organizational unit identifier.",
+        "type": "INTEGER"
+      },
+      "HL6_EMPRES": {
+        "description": "Company code where the return transaction was processed.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_ESTABL": {
+        "description": "Establishment or branch code where the return was processed (foreign key to 'estabelecimento' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_NATOPR": {
+        "description": "Nature of operation code associated with the return (foreign key to 'natureza_operacao' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_CFOP": {
+        "description": "Fiscal Operation Code (CFOP) for the return invoice, specifying the type of operation. Format example: '01|D|6101', where '6101' is the CFOP code.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_TRANSP": {
+        "description": "Carrier or transport company responsible for logistics.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_CONDPG": {
+        "description": "Payment condition code for the original transaction (foreign key to 'condicao_pagamento' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_ITEM": {
+        "description": "Code of the returned item or SKU (foreign key to 'item' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_FAMCOM": {
+        "description": "Commercial family classification of the item (foreign key to 'familia_comercial' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_FAMMAT": {
+        "description": "Material family classification of the item (foreign key to 'familia_material' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_GRPEST": {
+        "description": "Stock group associated with the item.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_PRDUTO": {
+        "description": "Commercial product identifier.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_REPRES": {
+        "description": "Sales representative responsible for the original sale code (foreign key to 'representante' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_SERDEV": {
+        "description": "Series of the return invoice.",
+        "type": "INTEGER"
+      },
+      "HL6_NUMDEV": {
+        "description": "Number of the return invoice.",
+        "type": "INTEGER"
+      },
+      "HL6_SERNF": {
+        "description": "Series of the original sales invoice.",
+        "type": "INTEGER"
+      },
+      "HL6_NUMNF": {
+        "description": "Number of the original sales invoice.",
+        "type": "INTEGER"
+      },
+      "HL6_GRPCLI": {
+        "description": "Client group classification (foreign key to 'grupo_cliente' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_CLIENT": {
+        "description": "Client code related to the return (foreign key to 'cliente' table).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_REGIAO": {
+        "description": "Geographic region of the client, formatted as 'D|COUNTRY|STATE|CITY', e.g., 'D|BRASIL|SP|JUNDIAI'. To filter by Northeast region, look for state codes representing Northeast Brazil (e.g., AL, BA, CE, MA, PB, PE, PI, RN, SE) in the third segment.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_MOEDA": {
+        "description": "Currency used in the transaction.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_UNDNEG": {
+        "description": "Business unit responsible for the sale/return.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_DATA": {
+        "description": "Date the return invoice was issued.",
+        "type": "DATETIME"
+      },
+      "HL6_QDEVFC": {
+        "description": "Returned quantity based on the commercial family.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_QDEVIT": {
+        "description": "Returned quantity based on the item code.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VDEVTO": {
+        "description": "Total value of the returned goods.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_QDEVFM": {
+        "description": "Returned quantity based on the material family.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VICMSD": {
+        "description": "ICMS tax value related to the return.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VIPIDV": {
+        "description": "IPI tax value associated with the return.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VDEVLQ": {
+        "description": "Net value of the return (after deductions).",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VDEVME": {
+        "description": "Returned merchandise value (gross).",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VPISDV": {
+        "description": "PIS tax amount for the returned goods.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VCOFID": {
+        "description": "COFINS tax amount for the returned goods.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VCSTDV": {
+        "description": "Logistic or product cost associated with the return.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_ROTA": {
+        "description": "Distribution or delivery route associated with the return.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_CANALV": {
+        "description": "Sales channel used in the original transaction.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_REGCOM": {
+        "description": "Commercial region or area for the client.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_MICREG": {
+        "description": "Microregion classification of the client.",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_SEQDEV": {
+        "description": "Sequential number of the return line item.",
+        "type": "INTEGER"
+      },
+      "HL6_SEQNF": {
+        "description": "Sequential number of the item in the original invoice.",
+        "type": "INTEGER"
+      },
+      "HL6_REFER": {
+        "description": "Reference information (e.g., batch, additional note).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_VICMSS": {
+        "description": "ICMS Substitution tax value (ST) for the return.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VDESDV": {
+        "description": "Discount value applied to the return.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VINSSD": {
+        "description": "INSS tax value associated with the return.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_UNITEM": {
+        "description": "Measurement unit for the item (e.g., KG, UNIT).",
+        "type": "VARCHAR(50)"
+      },
+      "HL6_VIPINC": {
+        "description": "Value of applicable taxes included in the return.",
+        "type": "NUMERIC(20,3)"
+      },
+      "HL6_VIPNIN": {
+        "description": "Value of non-applicable taxes not considered in return.",
+        "type": "NUMERIC(20,3)"
+      }
+    }
+  },
+  "HJ7": {
+    "description": "Table containing detailed information about clients, including their identifiers, hierarchy (e.g., parent company), and business activity. Used to associate sales data with customer entities for analysis by name, industry sector, and organizational structure.",
+    "primary_key": "HJ7_CLIENT",
+    "foreign_keys_cardinality": {},
+    "foreign_keys": {},
+    "columns": {
+      "HJ7_ISTCIA": {
+        "description": "Company or organizational instance code.",
+        "type": "INTEGER"
+      },
+      "HJ7_CLIENT": {
+        "description": "Unique identifier of the client. Primary key of this table and foreign key in the 'faturamento' (billing) table. Represents the unique identifier of the client used to join and relate client information to sales transactions.",
+        "type": "VARCHAR(500)"
+      },
+      "HJ7_CODIGO": {
+        "description": "Internal client code, typically used in legacy systems or operational controls. Rarely referenced in natural language queries.",
+        "type": "VARCHAR(500)"
+      },
+      "HJ7_MATCLI": {
+        "description": "Legacy reference or internal code related to the client's matrix. Used for historical tracking or internal mappings.",
+        "type": "VARCHAR(500)"
+      },
+      "HJ7_CLIEMT": {
+        "description": "Code referencing the client's parent or main entity.",
+        "type": "VARCHAR(500)"
+      },
+      "HJ7_NOME": {
+        "description": "Full trade name or legal name of the client (e.g., 'Whirlpool S/A'). Commonly used in natural language queries such as 'qual o valor faturado com a Whirlpool?'. Supports partial name filtering using SQL LIKE or ILIKE operators.",
+        "type": "VARCHAR(500)"
+      },
+      "HJ7_MATRIZ": {
+        "description": "Name of the client's head office or parent company.",
+        "type": "VARCHAR(500)"
+      },
+      "HJ7_RAMO": {
+        "description": "Client's line of business or economic activity (e.g., '02-MC').",
+        "type": "VARCHAR(50)"
+      }
+    }
+  },
+  "HJA": {
+    "description": "Table containing information about payment conditions, representing the terms and schedule under which payments are expected. Each condition defines how and when a customer must fulfill payment for a transaction.",
+    "primary_key": "HJA_CONDPG",
+    "foreign_keys_cardinality": {},
+    "foreign_keys": {},
+    "columns": {
+      "HJA_ISTCIA": {
+        "description": "Company or organizational instance code.",
+        "type": "INTEGER"
+      },
+      "HJA_CONDPG": {
+        "description": "Unique identifier of the payment condition. Primary key of this table and foreign key in the 'faturamento' (billing) table. It uniquely identifies a payment condition used in transactions. This field is essential for joining with billing records to analyze payment behavior and terms.",
+        "type": "VARCHAR(50)"
+      },
+      "HJA_CODIGO": {
+        "description": "Internal numeric code assigned to the payment condition, typically used for back-office classification. Usually not used in user queries.",
+        "type": "INTEGER"
+      },
+      "HJA_DESC": {
+        "description": "Textual description of the payment condition, such as the payment schedule or number of installments (e.g., '30/36/43/51'). This column is commonly referenced in natural language questions like 'quais clientes usam condição de pagamento 30/36/43/51?'.",
+        "type": "VARCHAR(100)"
+      }
+    }
+  },
+  "HKK": {
+    "description": "Table containing information about company establishments, branches, or business units. Each entry represents a unique operational location within the organization, which can be queried by identifier, code number, or business name.",
+    "primary_key": "HKK_ESTABL",
+    "foreign_keys_cardinality": {},
+    "foreign_keys": {},
+    "columns": {
+      "HKK_ISTCIA": {
+        "description": "Company or organizational instance code.",
+        "type": "INTEGER"
+      },
+      "HKK_CDEMPR": {
+        "description": "Company or establishment number, typically used for filtering by company in business queries (e.g., '01', '02'). This field identifies the parent company or overarching business group and is frequently used in natural language queries like 'qual o faturamento da empresa 01?'.",
+        "type": "VARCHAR(20)"
+      },
+      "HKK_ESTABL": {
+        "description": "Unique identifier of the establishment. Primary key of this table and foreign key in the 'faturamento' (billing) table (e.g., '01|D|010|31'). Used to link transactions to a specific branch or business unit. This column is the main reference for performing JOINs to retrieve establishment-level context.",
+        "type": "VARCHAR(50)"
+      },
+      "HKK_CODIGO": {
+        "description": "Code related to the establishment, marked as not relevant for analysis.",
+        "type": "VARCHAR(20)"
+      },
+      "HKK_NOME": {
+        "description": "Full name of the establishment or company branch (e.g., 'SMART INDUSTRIA E COMERCIO DE MODULOS CONSTRUTIVOS LTDA'). Commonly used in reports or natural language questions like 'qual foi o faturamento da filial SMART INDUSTRIA...'. This column is important for identifying branches by name.",
+        "type": "VARCHAR(100)"
+      }
+    }
+  },
+  "HG1": {
+    "description": "Table used to group products or items by their commercial classification. It allows identifying commercial categories for reporting, segmentation, and filtering based on business-oriented attributes.",
+    "primary_key": "HG1_FAMCOM",
+    "foreign_keys_cardinality": {},
+    "foreign_keys": {},
+    "columns": {
+      "HG1_ISTCIA": {
+        "description": "Company or organizational instance code.",
+        "type": "VARCHAR(20)"
+      },
+      "HG1_FAMCOM": {
+        "description": "Unique identifier of the commercial family. Primary key of this table and foreign key in the 'faturamento' (billing) table. This column is essential for performing joins and retrieving additional context about the commercial family products.",
+        "type": "VARCHAR(50)"
+      },
+      "HG1_CODIGO": {
+        "description": "Internal classification code associated with the commercial family (e.g., '401', '5001'). Typically used for internal system mapping, linked to 'HG1_FAMCOM'.",
+        "type": "VARCHAR(50)"
+      },
+      "HG1_DESC": {
+        "description": "Human-readable name or description of the commercial family, such as 'PINUS BLANKS TRATADA C/C'. This column is used in dashboards, reports, or when answering questions in natural language about product groups or categories.",
+        "type": "VARCHAR(100)"
+      },
+      "HG1_UNFACO": {
+        "description": "Unit of measurement associated with the commercial family, such as 'UN' (units).",
+        "type": "VARCHAR(20)"
+      }
+    }
+  },
+  "HG2": {
+    "description": "Table containing information about material families or categories used to group materials by type.",
+    "primary_key": "HG2_FAMMAT",
+    "foreign_keys_cardinality": {},
+    "foreign_keys": {},
+    "columns": {
+      "HG2_ISTCIA": {
+        "description": "Company or organizational instance code.",
+        "type": "VARCHAR(20)"
+      },
+      "HG2_FAMMAT": {
+        "description": "Unique identifier of the material family. Primary key of this table and foreign key in the 'faturamento' (billing) table. It is used to perform joins and retrieve additional classification information about the material involved in a transaction.",
+        "type": "VARCHAR(20)"
+      },
+      "HG2_CODIGO": {
+        "description": "Internal classification code for the material family, used in ERP or inventory systems. Typically associated with 'HG2_FAMMAT' and used for backend or system-level categorization (e.g., '1', '101').",
+        "type": "VARCHAR(50)"
+      },
+      "HG2_DESC": {
+        "description": "Human-readable name or description of the material family (e.g., 'BOBINA-ESTRUTURAL', 'TPBLACCC2'). This column is used in reports, dashboards, and natural language queries to refer to specific types of materials or product families.",
+        "type": "VARCHAR(100)"
+      },
+      "HG2_UNFAMA": {
+        "description": "Standard unit of measurement commonly associated with the material family, such as 'UN' (unit), 'KG' (kilograms), etc.",
+        "type": "VARCHAR(20)"
+      }
+    }
+  },
+  "HJ0": {
+    "description": "Table containing information about client groups or categories used to classify clients by market segment or type. These groups are used in reports and analyses to filter or aggregate sales and billing data by client type or market segment.",
+    "primary_key": "HJ0_GRPCLI",
+    "foreign_keys_cardinality": {},
+    "foreign_keys": {},
+    "columns": {
+      "HJ0_ISTCIA": {
+        "description": "Company or organizational instance code.",
+        "type": "VARCHAR(20)"
+      },
+      "HJ0_GRPCLI": {
+        "description": "Unique identifier of the client group. Primary key in this table and foreign key in the 'faturamento' (billing) table used to associate each transaction with a specific customer group.",
+        "type": "VARCHAR(20)"
+      },
+      "HJ0_CODIGO": {
+        "description": "Internal numeric code representing the client group. It is logically associated with 'HJ0_GRPCLI'.",
+        "type": "INTEGER"
+      },
+      "HJ0_DESC": {
+        "description": "Textual name or label of the client group. This is the human-readable value used in dashboards and reports (e.g., 'Clientes Nacionais', 'Clientes Internacionais', 'Indefinido'). This is the column typically referenced in user queries related to client segments or regions.",
+        "type": "VARCHAR(100)"
+      }
+    }
+  },
+  "HJ8": {
+    "description": "Table containing detailed information about items or materials sold by the company. This table defines the identity, description, classification, and unit of measure of each item. It is referenced in the billing system to associate transactions with specific products.",
+    "primary_key": "HJ8_ITEM",
+    "foreign_keys_cardinality": {},
+    "foreign_keys": {},
+    "columns": {
+      "HJ8_ISTCIA": {
+        "description": "Company or organizational instance code.",
+        "type": "VARCHAR(20)"
+      },
+      "HJ8_ITEM": {
+        "description": "Unique identifier of the item. Serves as the primary key of this table and as a foreign key in the 'faturamento' (billing) table, linking each billing line to a specific item.",
+        "type": "VARCHAR(50)"
+      },
+      "HJ8_CODIGO": {
+        "description": "Internal commercial code for the item, used in inventory control, sales systems, and fiscal operations. It is logically associated with 'HJ8_ITEM'.",
+        "type": "VARCHAR(50)"
+      },
+      "HJ8_DESC": {
+        "description": "Full textual description of the item, used for reporting and filtering in queries. It may include characteristics such as model, size, packaging, and product type. This is the column typically used when a user refers to a specific product or item in natural language.",
+        "type": "VARCHAR(100)"
+      },
+      "HJ8_UNITEM": {
+        "description": "Unit of measurement for the item, such as units, bale, kilograms, liters, etc.",
+        "type": "VARCHAR(20)"
+      },
+      "HJ8_CFITEM": {
+        "description": "Fiscal classification code of the item, used for tax and regulatory purposes (e.g., NCM/HS code).",
+        "type": "VARCHAR(20)"
+      }
+    }
+  },
+  "HJ9": {
+    "description": "Table containing classifications for the nature of each operation or transaction, such as sales, returns, transfers, and fiscal movements. These classifications help define the financial and legal treatment of each record in the billing system.",
+    "primary_key": "HJ9_NATOPR",
+    "foreign_keys_cardinality": {},
+    "foreign_keys": {},
+    "columns": {
+      "HJ9_ISTCIA": {
+        "description": "Company or organizational instance code.",
+        "type": "VARCHAR(20)"
+      },
+      "HJ9_NATOPR": {
+        "description": "Unique identifier for the nature of operation. Serves as the primary key of this table and a foreign key in the 'faturamento' (billing) table, linking each billing record to its corresponding operation type.",
+        "type": "VARCHAR(20)"
+      },
+      "HJ9_CODIGO": {
+        "description": "Internal code representing the nature of the operation, typically aligned with fiscal or legal classifications. It is logically associated with 'HJ9_NATOPR'.",
+        "type": "VARCHAR(20)"
+      },
+      "HJ9_DESC": {
+        "description": "Textual description of the nature of the operation, such as sales, returns, transfers, or specific fiscal classifications. This column is often used in user queries to filter or identify transactions by OPERATION TYPE. When the user asks about the operation type or nature of operation, this column is typically the main reference.",
+        "type": "VARCHAR(100)"
+      },
+      "HJ9_MERCAD": {
+        "description": "Market type where the operation applies. Common values include 'Interno' (domestic market) and 'Externo' (external or international market).",
+        "type": "VARCHAR(50)"
+      },
+      "HJ9_ATUSTA": {
+        "description": "Indicates whether the operation updates sales statistics. Typically 'F' (false) or 'V' (true).",
+        "type": "VARCHAR(1)"
+      },
+      "HJ9_DRAWBK": {
+        "description": "Indicates if the operation qualifies for drawback benefits (tax refund on exports). Values are 'F' (false) or 'V' (true).",
+        "type": "VARCHAR(1)"
+      },
+      "HJ9_GERDUP": {
+        "description": "Flag indicating if the operation generates invoices (duplicatas). 'F' = No, 'V' = Yes.",
+        "type": "VARCHAR(1)"
+      }
+    }
+  },
+  "HJC": {
+    "description": "Table containing detailed information about sales representatives of the company, who are responsible for managing client relationships and generating sales.",
+    "primary_key": "HJC_REPRES",
+    "foreign_keys_cardinality": {},
+    "foreign_keys": {},
+    "columns": {
+      "HJC_ISTCIA": {
+        "description": "Company or organizational instance code.",
+        "type": "VARCHAR(20)"
+      },
+      "HJC_REPRES": {
+        "description": "Unique identifier for the sales representative. Serves as the primary key in this table and is a foreign key in the 'faturamento' (billing) table, linking each transaction to the responsible representative.",
+        "type": "VARCHAR(10)"
+      },
+      "HJC_CODIGO": {
+        "description": "Internal commercial code assigned to the representative, used in sales systems and internal processes. Always associated with a specific 'HJC_REPRES'.",
+        "type": "VARCHAR(10)"
+      },
+      "HJC_NOME_NUM": {
+        "description": "Numeric identifier representing the name or code or number of the sales representative (vendor). Commonly used when referring to a specific representative in sales or billing queries, such as analyzing the revenue generated by a particular individual. May link to a separate table containing the full names of representatives.",
+        "type": "INTEGER"
+      }
+    }
+  }
+}
